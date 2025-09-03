@@ -1,0 +1,123 @@
+[tool.poetry]
+name = "movie-analysis-app"
+version = "0.1.0"
+description = "A Flask web application for movie analysis and visualization"
+authors = ["Author <author@example.com>"]
+readme = "README.md"
+packages = [{include = ".", from = "."}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+beautifulsoup4 = "^4.9.1"
+bs4 = "^0.0.1"
+certifi = "^2020.6.20"
+chardet = "^3.0.4"
+click = "^7.1.2"
+cycler = "^0.10.0"
+et-xmlfile = "^1.0.1"
+Flask = "^1.1.2"
+idna = "^2.10"
+itsdangerous = "^1.1.0"
+jdcal = "^1.4.1"
+jieba = "^0.42.1"
+Jinja2 = "^2.11.2"
+kiwisolver = "^1.2.0"
+MarkupSafe = "^1.1.1"
+matplotlib = "^3.2.2"
+numpy = "^1.19.0"
+openpyxl = "^3.0.4"
+Pillow = "^7.2.0"
+pyparsing = "^2.4.7"
+python-dateutil = "^2.8.1"
+requests = "^2.24.0"
+six = "^1.15.0"
+soupsieve = "^1.9.0"
+urllib3 = "^1.25.9"
+Werkzeug = "^1.0.1"
+wordcloud = "^1.7.0"
+xlwt = "^1.3.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.0"
+
+[tool.poetry.scripts]
+test = "pytest:main"
+tests = "pytest:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=.",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+    "--cov-fail-under=80"
+]
+testpaths = [
+    "tests",
+]
+python_files = [
+    "test_*.py",
+    "*_test.py",
+]
+python_classes = [
+    "Test*",
+]
+python_functions = [
+    "test_*",
+]
+markers = [
+    "unit: marks tests as unit tests (deselect with '-m \"not unit\"')",
+    "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "tests/*",
+    "venv/*",
+    ".venv/*",
+    "*/venv/*",
+    "*/.venv/*",
+    "setup.py",
+    "*/migrations/*",
+    "*/static/*",
+    "*/templates/*",
+    "*/__pycache__/*",
+    "*/node_modules/*",
+    "coverage.xml",
+    "*.pyc",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+show_missing = true
+precision = 2
+fail_under = 80
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
